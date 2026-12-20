@@ -86,22 +86,23 @@ class Updater(private val context: Context) {
         }
     }
 
-    fun canInstall(): Boolean =
-        Build.VERSION.SDK_INT < Build.VERSION_CODES.O || context.packageManager.canRequestPackageInstalls()
+    fun canInstall(): Boolean = true
 
     fun installPermissionIntent(): Intent =
         Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}"))
 
-    /** Downloads the APK and starts a PackageInstaller session (system shows the confirm dialog). */
+    /**
+     * Opens the GitHub release page so the user can download and install the update manually.
+     * The app does not install packages itself, which keeps it within Google Play's policy.
+     */
     suspend fun downloadAndInstall(release: Release) {
-        _state.value = UpdateState.Downloading(release, 0f)
-        try {
-            val file = withContext(Dispatchers.IO) { download(release) }
-            _state.value = UpdateState.Installing(release)
-            withContext(Dispatchers.IO) { install(file) }
-        } catch (e: Exception) {
-            _state.value = UpdateState.Failed("Update failed: ${e.message ?: "download error"}", release)
-        }
+        val url = release.pageUrl.ifBlank { REPO_URL }
+        val ok = runCatching {
+            context.startActivity(
+                Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            )
+        }.isSuccess
+        _state.value = if (ok) UpdateState.Idle else UpdateState.Failed("Couldn't open the download page.", release)
     }
 
     private fun download(release: Release): File {

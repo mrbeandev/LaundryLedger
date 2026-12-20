@@ -9,11 +9,11 @@ plugins {
 
 android {
     namespace = "dev.mrbean.laundryledger"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig {
         applicationId = "dev.mrbean.laundryledger"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         // CI passes the git tag (v1.2.3 -> 1.2.3). versionCode = major*10000 + minor*100 + patch.
         val vName = (System.getenv("VERSION_NAME") ?: "1.1.1").removePrefix("v")
         val (maj, min, pat) = (vName.split(".").map { it.toIntOrNull() ?: 0 } + listOf(0, 0, 0)).take(3)

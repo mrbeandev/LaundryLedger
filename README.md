@@ -44,14 +44,14 @@ After that, the app checks for updates by itself. You can also update from **Set
 - **Check returns piece by piece.** Tap a row for each piece that comes back. Rows turn green when complete, and a bar shows how many are still missing.
 - **Batches at a glance.** Clothes still at the laundry are shown at the top, past batches below in History, with any missing pieces flagged.
 - **Safe edits.** Removing an item can be undone. Deleting a batch asks first. A new batch left empty is discarded on its own.
-- **One-tap updates.** The app checks GitHub Releases once a day, shows a banner when a new version is out, then downloads and installs it.
+- **Easy updates.** The app checks GitHub Releases once a day and shows a banner when a new version is out. Tap it to open the release page and download the update.
 - **Smooth to use.** Animated screen transitions, rolling numbers, springy buttons, haptic feedback, light and dark themes.
 
 ## Privacy
 
 Laundry Ledger has **no account, no ads, no analytics and no tracking**. Everything you enter stays in a local database on your phone.
 
-The app has one network request. It asks `api.github.com` for the latest release of this repository and downloads the APK only when you tap Update. No personal data is sent, and you can switch off automatic checks in Settings.
+The app has one network request. It asks `api.github.com` for the latest release of this repository and opens the release page only when you tap Update. The app never installs anything itself. No personal data is sent, and you can switch off automatic checks in Settings.
 
 Cloud backup is turned off. Moving to a new phone with Android's device-to-device transfer brings your ledger along.
 
